@@ -1,0 +1,69 @@
+How to run — Career Opportunities Portal (jobs-fullstack)
+============================================================
+
+Prerequisites
+-------------
+- Node.js 18+ (LTS recommended)
+- npm (comes with Node)
+
+1) Install dependencies
+-----------------------
+From the project root:
+
+  npm install
+
+2) Environment variables
+------------------------
+Copy the example env file and edit it:
+
+  copy .env.example .env        (Windows PowerShell/CMD)
+  cp .env.example .env          (macOS / Linux)
+
+Open .env and set:
+
+  OPENAI_API_KEY       — OpenAI API key (used for Resume Review)
+  ADMIN_EMAIL          — Admin login email
+  ADMIN_ID             — Alternate admin username (can sign in with this or email)
+  ADMIN_PASSWORD       — Admin password
+  ADMIN_SESSION_SECRET — Long random string (16+ characters) for signing session cookies
+
+Optional:
+
+  PORT                 — HTTP port (default 3000 if unset)
+
+3) Development (single server: UI + API)
+-----------------------------------------
+  npm run dev
+
+Then open the URL shown in the terminal (default http://127.0.0.1:3000).
+
+- Main app: / and /dashboard
+- Admin login: /admin/login (Admin link on the home page header)
+
+4) Production build and start
+-----------------------------
+Build the frontend into dist/:
+
+  npm run build
+
+Start in production mode (serves dist + API):
+
+  npm start
+
+Use the same .env on the server. Many hosts set PORT automatically.
+
+5) Admin — LinkedIn scrape (optional)
+--------------------------------------
+The admin area can open LinkedIn search URLs and attempt to scrape listings with Puppeteer.
+Headless scraping often hits LinkedIn sign-in walls; for deployment you may need extra
+Chromium/Puppeteer setup on your host.
+
+6) Troubleshooting
+------------------
+- Port already in use: set PORT in .env to another free port (e.g. 3001).
+- Resume review errors: check OPENAI_API_KEY and that the server is running.
+- Git: do not commit .env — it is listed in .gitignore.
+
+Repository
+----------
+https://github.com/innovation-pes/jobs-fullstack
